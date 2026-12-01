@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Birthday Surprise for ANNEYYYYY ❤️</title>
+  <meta name="description" content="A cinematic birthday surprise journey crafted with love for my elder brother, ANNEYYYYY ❤️." />
+
+  <!-- Premium Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Modular 2D Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/door.css" />
+  <link rel="stylesheet" href="css/celebration.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body class="scroll-locked">
+
+  <!-- Top Hairline Scroll Progress -->
+  <div class="top-progress-bar" aria-hidden="true">
+    <div class="top-progress-fill" id="topProgressFill"></div>
+  </div>
+
+  <!-- Subtle Right-Side Chapter Progress Rail -->
+  <nav class="journey-rail" id="journeyRail" aria-label="Birthday Surprise Chapters">
+    <button class="rail-dot is-current" type="button" data-target="celebration" aria-label="Celebration">
+      <span class="rail-label">Celebration</span>
+      <span class="rail-gem"></span>
+    </button>
+    <button class="rail-dot" type="button" data-target="message" aria-label="Special Message">
+      <span class="rail-label">Message</span>
+      <span class="rail-gem"></span>
+    </button>
+    <button class="rail-dot" type="button" data-target="memories" aria-label="Beautiful Memories">
+      <span class="rail-label">Memories</span>
+      <span class="rail-gem"></span>
+    </button>
+    <button class="rail-dot" type="button" data-target="wishes" aria-label="Future Wishes">
+      <span class="rail-label">Wishes</span>
+      <span class="rail-gem"></span>
+    </button>
+    <button class="rail-dot" type="button" data-target="finale" aria-label="Final Surprise">
+      <span class="rail-label">Final Surprise</span>
+      <span class="rail-gem"></span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       PAGE 1 – THE MAGICAL DOOR ENTRANCE (Pure 2D CSS)
+       ===================================================================== -->
+  <section class="door-stage" id="doorStage" aria-label="The Magical Door Entrance">
+    <canvas class="door-particles-canvas" id="doorParticlesCanvas" aria-hidden="true"></canvas>
+    <div class="door-floor-glow" aria-hidden="true"></div>
+    <div class="door-bloom-overlay" aria-hidden="true"></div>
+    <div class="door-burst-layer" id="doorBurstLayer" aria-hidden="true"></div>
+
+    <div class="door-scene-content">
+      <div class="door-portal-wrap">
+        <div class="door-outer-halo" aria-hidden="true"></div>
+
+        <div class="door-frame">
+          <!-- Radiant golden light revealed as doors open -->
+          <div class="door-inner-light" aria-hidden="true">
+            <div class="door-light-rays"></div>
+          </div>
+
+          <!-- Center seam golden shimmer -->
+          <div class="door-seam-glow" aria-hidden="true"></div>
+
+          <!-- Double 2D Door Leaves -->
+          <div class="door-leaves" aria-hidden="true">
+            <div class="door-leaf door-leaf--left">
+              <div class="door-panel door-panel--top"></div>
+              <div class="door-panel door-panel--bottom"></div>
+              <div class="door-handle"></div>
+            </div>
+            <div class="door-leaf door-leaf--right">
+              <div class="door-panel door-panel--top"></div>
+              <div class="door-panel door-panel--bottom"></div>
+              <div class="door-handle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="door-copy">
+        <p class="door-subtitle">A Special Surprise Awaits You...</p>
+        <button class="btn-surprise" id="openSurpriseBtn" type="button">
+          <span>OPEN YOUR SURPRISE</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+        <p class="door-hint">Tap to unlock the doors &amp; begin with soft music</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN SURPRISE JOURNEY (PAGES 2–6)
+       ===================================================================== -->
+  <main id="journey" aria-hidden="true">
+
+    <!-- ===================================================================
+         PAGE 2 – THE BIRTHDAY CELEBRATION
+         =================================================================== -->
+    <section class="celebration-section" id="celebration" data-chapter="celebration" aria-label="Birthday Celebration">
+      <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+      <div class="starfield-layer" id="celebrationStars" aria-hidden="true"></div>
+      <div class="balloons-layer" id="celebrationBalloons" aria-hidden="true"></div>
+
+      <div class="celebration-content">
+        <span class="celebration-badge">✦ A Celebration For My Elder Brother ✦</span>
+
+        <h1 class="celebration-heading">
+          <span class="gold-gradient-text">HAPPY BIRTHDAY TO MY ANNEYYYYY!</span>
+          <span class="heart-inline" aria-hidden="true">❤️</span>
+        </h1>
+
+        <p class="celebration-subtitle">To the most special brother in my life...</p>
+
+        <!-- Bespoke 2D Animated Birthday Cake Illustration -->
+        <div class="cake-showcase" id="cakeShowcase">
+          <div class="cake-glow" aria-hidden="true"></div>
+
+          <svg class="cake-svg" viewBox="0 0 320 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated birthday cake with glowing candles">
+            <defs>
+              <linearGradient id="cakePlateGrad" x1="40" y1="238" x2="280" y2="255" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9F793A" />
+                <stop offset="50%" stop-color="#F3DEB2" />
+                <stop offset="100%" stop-color="#9F793A" />
+              </linearGradient>
+              <linearGradient id="tierBottomGrad" x1="65" y1="162" x2="255" y2="238" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#362447" />
+                <stop offset="50%" stop-color="#271B3B" />
+                <stop offset="100%" stop-color="#19132E" />
+              </linearGradient>
+              <linearGradient id="tierTopGrad" x1="95" y1="104" x2="225" y2="164" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4A2E57" />
+                <stop offset="55%" stop-color="#312046" />
+                <stop offset="100%" stop-color="#211738" />
+              </linearGradient>
+              <linearGradient id="frostingGrad" x1="90" y1="100" x2="230" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFDF8" />
+                <stop offset="60%" stop-color="#F9D4DC" />
+                <stop offset="100%" stop-color="#E5C585" />
+              </linearGradient>
+              <linearGradient id="candleGrad" x1="0" y1="0" x2="10" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F6E4B8" />
+                <stop offset="100%" stop-color="#DDA19F" />
+              </linearGradient>
+              <radialGradient id="flameOuter" cx="50%" cy="60%" r="55%">
+                <stop offset="0%" stop-color="#FFFDF0" />
+                <stop offset="45%" stop-color="#FFD46B" />
+                <stop offset="100%" stop-color="#F48A5E" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Elegant Cake Stand -->
+            <ellipse cx="160" cy="244" rx="124" ry="13" fill="url(#cakePlateGrad)" />
+            <ellipse cx="160" cy="240" rx="116" ry="8" fill="#171E3E" stroke="#E5C585" stroke-opacity="0.5" />
+            <path d="M135 248 L142 264 L178 264 L185 248 Z" fill="url(#cakePlateGrad)" />
+            <ellipse cx="160" cy="264" rx="44" ry="5" fill="#E5C585" fill-opacity="0.7" />
+
+            <!-- Bottom Tier -->
+            <rect x="64" y="162" width="192" height="76" rx="14" fill="url(#tierBottomGrad)" stroke="#E5C585" stroke-width="1.5" stroke-opacity="0.6" />
+            <!-- Gold Ribbon & Pearls on Bottom Tier -->
+            <rect x="64" y="220" width="192" height="9" fill="#E5C585" fill-opacity="0.82" />
+            <path d="M64 176 Q88 196 112 176 T160 176 T208 176 T256 176" stroke="#F4B8C4" stroke-width="2" stroke-opacity="0.75" fill="none" />
+            <circle cx="88" cy="186" r="2.5" fill="#F3DEB2" />
+            <circle cx="136" cy="186" r="2.5" fill="#F3DEB2" />
+            <circle cx="184" cy="186" r="2.5" fill="#F3DEB2" />
+            <circle cx="232" cy="186" r="2.5" fill="#F3DEB2" />
+
+            <!-- Cream Drip on Bottom Tier -->
+            <path d="M64 166 C64 159 74 157 86 157 H234 C246 157 256 159 256 166 C256 172 246 177 240 171 C234 165 227 183 220 183 C213 183 207 167 199 167 C190 167 186 187 177 187 C168 187 164 168 154 168 C144 168 139 184 131 184 C123 184 117 168 107 168 C97 168 91 182 83 182 C75 182 64 172 64 166 Z" fill="url(#frostingGrad)" />
+
+            <!-- Top Tier -->
+            <rect x="94" y="102" width="132" height="60" rx="12" fill="url(#tierTopGrad)" stroke="#E5C585" stroke-width="1.5" stroke-opacity="0.65" />
+            <rect x="94" y="148" width="132" height="7" fill="#E5C585" fill-opacity="0.82" />
+            <!-- Cream Drip on Top Tier -->
+            <path d="M94 106 C94 99 102 98 112 98 H208 C218 98 226 99 226 106 C226 112 218 117 211 112 C204 107 198 124 191 124 C184 124 178 109 170 109 C162 109 156 127 148 127 C140 127 134 110 126 110 C118 110 112 122 105 122 C98 122 94 111 94 106 Z" fill="url(#frostingGrad)" />
+
+            <!-- Sparkle stars on cake -->
+            <path d="M160 129 L162 134 L167 136 L162 138 L160 143 L158 138 L153 136 L158 134 Z" fill="#F6E4B8" />
+            <path d="M160 194 L163 200 L169 203 L163 206 L160 212 L157 206 L151 203 L157 200 Z" fill="#F6E4B8" />
+
+            <!-- 5 Golden Candles -->
+            <g transform="translate(114, 62)">
+              <rect x="0" y="0" width="8" height="37" rx="3" fill="url(#candleGrad)" />
+              <line x1="4" y1="-5" x2="4" y2="0" stroke="#F3DEB2" stroke-width="1.5" />
+              <g class="candle-flame candle-flame--1">
+                <ellipse cx="4" cy="-14" rx="8" ry="12" fill="url(#flameOuter)" />
+                <path d="M4 -24 C8 -17 9 -11 4 -6 C-1 -11 0 -17 4 -24 Z" fill="#FFD97D" />
+                <path d="M4 -19 C6 -15 6 -11 4 -8 C2 -11 2 -15 4 -19 Z" fill="#FFFDF6" />
+              </g>
+            </g>
+
+            <g transform="translate(135, 56)">
+              <rect x="0" y="0" width="8" height="43" rx="3" fill="url(#candleGrad)" />
+              <line x1="4" y1="-5" x2="4" y2="0" stroke="#F3DEB2" stroke-width="1.5" />
+              <g class="candle-flame candle-flame--2">
+                <ellipse cx="4" cy="-14" rx="8" ry="12" fill="url(#flameOuter)" />
+                <path d="M4 -24 C8 -17 9 -11 4 -6 C-1 -11 0 -17 4 -24 Z" fill="#FFD97D" />
+                <path d="M4 -19 C6 -15 6 -11 4 -8 C2 -11 2 -15 4 -19 Z" fill="#FFFDF6" />
+              </g>
+            </g>
+
+            <g transform="translate(156, 51)">
+              <rect x="0" y="0" width="9" height="48" rx="3" fill="url(#candleGrad)" />
+              <line x1="4.5" y1="-5" x2="4.5" y2="0" stroke="#F3DEB2" stroke-width="1.5" />
+              <g class="candle-flame candle-flame--3">
+                <ellipse cx="4.5" cy="-14" rx="9" ry="13" fill="url(#flameOuter)" />
+                <path d="M4.5 -25 C9 -18 10 -11 4.5 -6 C-1 -11 0 -18 4.5 -25 Z" fill="#FFD97D" />
+                <path d="M4.5 -20 C6.5 -15 6.5 -11 4.5 -8 C2.5 -11 2.5 -15 4.5 -20 Z" fill="#FFFDF6" />
+              </g>
+            </g>
+
+            <g transform="translate(178, 56)">
+              <rect x="0" y="0" width="8" height="43" rx="3" fill="url(#candleGrad)" />
+              <line x1="4" y1="-5" x2="4" y2="0" stroke="#F3DEB2" stroke-width="1.5" />
+              <g class="candle-flame candle-flame--4">
+                <ellipse cx="4" cy="-14" rx="8" ry="12" fill="url(#flameOuter)" />
+                <path d="M4 -24 C8 -17 9 -11 4 -6 C-1 -11 0 -17 4 -24 Z" fill="#FFD97D" />
+                <path d="M4 -19 C6 -15 6 -11 4 -8 C2 -11 2 -15 4 -19 Z" fill="#FFFDF6" />
+              </g>
+            </g>
+
+            <g transform="translate(198, 62)">
+              <rect x="0" y="0" width="8" height="37" rx="3" fill="url(#candleGrad)" />
+              <line x1="4" y1="-5" x2="4" y2="0" stroke="#F3DEB2" stroke-width="1.5" />
+              <g class="candle-flame candle-flame--5">
+                <ellipse cx="4" cy="-14" rx="8" ry="12" fill="url(#flameOuter)" />
+                <path d="M4 -24 C8 -17 9 -11 4 -6 C-1 -11 0 -17 4 -24 Z" fill="#FFD97D" />
+                <path d="M4 -19 C6 -15 6 -11 4 -8 C2 -11 2 -15 4 -19 Z" fill="#FFFDF6" />
+              </g>
+            </g>
+          </svg>
+
+          <button class="cake-action-btn" id="candleToggleBtn" type="button">
+            Make a Wish &amp; Blow Out Candles ✨
+          </button>
+        </div>
+
+        <a class="scroll-cue" href="#message">
+          <span>Scroll to continue</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 3 – A SPECIAL MESSAGE FOR YOU
+         =================================================================== -->
+    <section class="message-section" id="message" data-chapter="message" aria-label="A Special Message For You">
+      <div class="section-inner">
+        <header class="message-header">
+          <span class="section-eyebrow">Chapter Two</span>
+          <h2 class="section-title">A Special Message <span class="gold-gradient-text">For You</span></h2>
+        </header>
+
+        <div class="message-letter-wrap">
+          <article class="letter-parchment" aria-label="Birthday letter to ANNEYYYYY">
+            <div class="letter-paragraphs">
+              <p class="letter-line letter-line--salutation reveal-on-scroll">Dear ANNEYYYYY ❤️,</p>
+              <p class="letter-line reveal-on-scroll">I don't know how to explain how lucky I am to have you in my life.</p>
+              <p class="letter-line reveal-on-scroll">Having you as my brother is one of the biggest gifts life has given me.</p>
+              <p class="letter-line reveal-on-scroll">Thank you for always being there, for guiding me, supporting me, and being someone I can look up to.</p>
+              <p class="letter-line reveal-on-scroll">I may not express it every day, but you mean so much to me.</p>
+              <p class="letter-line reveal-on-scroll">You are not just my brother; you are one of the most precious parts of my life.</p>
+              <p class="letter-line reveal-on-scroll">I wish you endless happiness, success, good health, and everything your heart dreams of.</p>
+              <p class="letter-line reveal-on-scroll">Keep working hard, keep believing in yourself, and achieve everything you've ever wished for.</p>
+              <p class="letter-line reveal-on-scroll">May your future be brighter than ever.</p>
+              <p class="letter-line letter-line--signature reveal-on-scroll">Love you, ANNEYYYYY! ❤️</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 4 – OUR BEAUTIFUL MEMORIES
+         =================================================================== -->
+    <section class="memories-section" id="memories" data-chapter="memories" aria-label="Our Beautiful Memories">
+      <div class="floating-hearts-layer" id="floatingHeartsLayer" aria-hidden="true"></div>
+
+      <div class="section-inner">
+        <header class="memories-header">
+          <span class="section-eyebrow">Chapter Three</span>
+          <h2 class="section-title">Little Moments, <span class="gold-gradient-text">Beautiful Memories ❤️</span></h2>
+          <p class="memories-lead">
+            Every photograph holds a story, a smile, and a memory we'll treasure forever.
+          </p>
+        </header>
+
+        <div class="memories-gallery" id="memoriesGallery">
+          <figure class="memory-frame memory-frame--1 reveal-on-scroll" data-index="0" tabindex="0" role="button" aria-label="Open photo 1 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/1.jpeg" alt="Birthday memory photograph 1" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">A cherished moment together</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-frame memory-frame--2 reveal-on-scroll" data-index="1" tabindex="0" role="button" aria-label="Open photo 2 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/2.jpeg" alt="Birthday memory photograph 2" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">Smiles that never fade</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-frame memory-frame--3 reveal-on-scroll" data-index="2" tabindex="0" role="button" aria-label="Open photo 3 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/3.jpeg" alt="Birthday memory photograph 3" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">Always by each other's side</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-frame memory-frame--4 reveal-on-scroll" data-index="3" tabindex="0" role="button" aria-label="Open photo 4 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/4.jpeg" alt="Birthday memory photograph 4" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">Unforgettable days &amp; laughter</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-frame memory-frame--5 reveal-on-scroll" data-index="4" tabindex="0" role="button" aria-label="Open photo 5 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/5.jpeg" alt="Birthday memory photograph 5" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">Someone to always look up to</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-frame memory-frame--6 reveal-on-scroll" data-index="5" tabindex="0" role="button" aria-label="Open photo 6 in lightbox">
+            <div class="memory-photo-wrap">
+              <img class="memory-photo" src="assets/images/6.jpeg" alt="Birthday memory photograph 6" loading="lazy" />
+              <span class="memory-heart-accent" aria-hidden="true">♥</span>
+            </div>
+            <figcaption class="memory-caption">
+              <p class="memory-caption-title">Golden memories for a lifetime</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 5 – MY WISHES FOR YOUR FUTURE
+         =================================================================== -->
+    <section class="wishes-section" id="wishes" data-chapter="wishes" aria-label="My Wishes For Your Future">
+      <div class="section-inner">
+        <header class="wishes-header">
+          <span class="section-eyebrow">Chapter Four</span>
+          <h2 class="section-title">My Wishes <span class="gold-gradient-text">For Your Future</span></h2>
+        </header>
+
+        <div class="wishes-timeline">
+          <article class="wish-plaque reveal-on-scroll">
+            <span class="wish-numeral" aria-hidden="true">01</span>
+            <p class="wish-text">May every dream you chase become a beautiful reality.</p>
+          </article>
+
+          <article class="wish-plaque reveal-on-scroll">
+            <span class="wish-numeral" aria-hidden="true">02</span>
+            <p class="wish-text">May your hard work bring you all the success you deserve.</p>
+          </article>
+
+          <article class="wish-plaque reveal-on-scroll">
+            <span class="wish-numeral" aria-hidden="true">03</span>
+            <p class="wish-text">May you always find happiness in every little moment.</p>
+          </article>
+
+          <article class="wish-plaque reveal-on-scroll">
+            <span class="wish-numeral" aria-hidden="true">04</span>
+            <p class="wish-text">May your life be filled with good health, peace, and endless blessings.</p>
+          </article>
+
+          <article class="wish-plaque reveal-on-scroll">
+            <span class="wish-numeral" aria-hidden="true">05</span>
+            <p class="wish-text">Never stop believing in yourself. Your best days are yet to come.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 6 – THE FINAL SURPRISE
+         =================================================================== -->
+    <section class="finale-section" id="finale" data-chapter="finale" aria-label="The Final Surprise">
+      <canvas class="finale-particles-canvas" id="finaleParticlesCanvas" aria-hidden="true"></canvas>
+      <div class="starfield-layer" id="finaleStars" aria-hidden="true"></div>
+
+      <div class="section-inner">
+        <div class="finale-content">
+          <!-- Center Animated 2D Heart Emblem -->
+          <div class="heart-emblem-wrap" aria-hidden="true">
+            <div class="heart-halo"></div>
+            <div class="heart-halo heart-halo--outer"></div>
+            <svg class="heart-emblem" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heartGrad" x1="15" y1="8" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F9D4DC" />
+                  <stop offset="50%" stop-color="#E58B9D" />
+                  <stop offset="100%" stop-color="#E5C585" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M50 86C50 86 8 59.5 8 29.5C8 15.8 18.8 5 32 5C40.1 5 47.2 9.2 50 15.4C52.8 9.2 59.9 5 68 5C81.2 5 92 15.8 92 29.5C92 59.5 50 86 50 86Z"
+                fill="url(#heartGrad)"
+                stroke="#FFF7EA"
+                stroke-width="1.6"
+                stroke-opacity="0.65"
+              />
+            </svg>
+          </div>
+
+          <p class="finale-quote reveal-on-scroll">
+            "If I could choose a brother in every lifetime, I would always choose you."
+          </p>
+          <p class="finale-quote finale-quote--sub reveal-on-scroll">
+            "You are one of the greatest gifts life has given me."
+          </p>
+
+          <h2 class="finale-headline reveal-on-scroll">
+            <span class="gold-gradient-text">HAPPY BIRTHDAY, ANNEYYYYY!</span>
+            <span aria-hidden="true">❤️</span>
+          </h2>
+
+          <button class="btn-wish" id="makeWishBtn" type="button">
+            <span>MAKE ANOTHER WISH ✨</span>
+          </button>
+
+          <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
+
+          <button class="finale-replay-link" id="replayDoorBtn" type="button">
+            Replay the Door Entrance
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Audio & Ambient Motion Controls -->
+  <div class="floating-controls" role="region" aria-label="Audio and animation controls">
+    <button class="control-pill" id="motionToggleBtn" type="button" title="Pause or resume decorative ambient animations">
+      <span id="motionToggleLabel">Pause Motion</span>
+    </button>
+
+    <div class="music-control-group" role="group" aria-label="Background music player">
+      <button class="control-pill control-pill--music-play" id="musicPlayPauseBtn" type="button" title="Play or pause background music" aria-label="Play background music">
+        <span class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="musicPlayPauseLabel">Play</span>
+      </button>
+
+      <button class="control-pill control-pill--music-mute" id="musicToggleBtn" type="button" title="Mute or unmute background music" aria-label="Mute background music">
+        <svg class="mute-icon mute-icon--sound" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="mute-icon mute-icon--muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="musicToggleLabel">Mute</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Dialog -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close photo preview">×</button>
+    <button class="lightbox-nav lightbox-nav--prev" id="lightboxPrevBtn" type="button" aria-label="Previous photo">‹</button>
+
+    <div class="lightbox-dialog">
+      <div class="lightbox-stage">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+
+    <button class="lightbox-nav lightbox-nav--next" id="lightboxNextBtn" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Modular 2D JavaScript (Works via file:// or any static web server) -->
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/celebration.js"></script>
+  <script defer src="js/scroll-effects.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

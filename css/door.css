@@ -1,0 +1,447 @@
+/* ==========================================================================
+   PAGE 1 – THE MAGICAL DOOR ENTRANCE (Pure 2D CSS)
+   ========================================================================== */
+
+.door-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(0.85rem, 3vw, 1.5rem) clamp(4.5rem, 10vh, 5rem);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(229, 197, 133, 0.14) 0%, rgba(28, 41, 84, 0.42) 32%, rgba(10, 16, 36, 0.94) 68%, var(--navy-950) 100%);
+  overflow: hidden;
+  transition: opacity 0.95s var(--ease-cinematic), transform 1.1s var(--ease-cinematic), visibility 0.95s;
+}
+
+.door-stage.is-entered {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Floating golden particles canvas behind door */
+.door-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft misty floor reflection */
+.door-floor-glow {
+  position: absolute;
+  bottom: -8%;
+  left: 50%;
+  width: min(760px, 110vw);
+  height: 220px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(229, 197, 133, 0.24) 0%, rgba(244, 184, 196, 0.08) 45%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 1.2s ease, transform 1.4s ease;
+}
+
+.door-stage.is-opening .door-floor-glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.35);
+}
+
+/* Content wrapper */
+.door-scene-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 100%;
+}
+
+/* Ornate Arch & Doorway Outer Halo */
+.door-portal-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  margin-bottom: clamp(1.5rem, 3.5vh, 2.4rem);
+}
+
+/* Glowing Halo around the door */
+.door-outer-halo {
+  position: absolute;
+  inset: -26px;
+  border-radius: 170px 170px 18px 18px;
+  background: radial-gradient(circle at 50% 45%, rgba(243, 222, 178, 0.38), rgba(229, 197, 133, 0.16) 52%, transparent 74%);
+  filter: blur(20px);
+  opacity: 0.78;
+  z-index: 0;
+  transition: opacity 1.2s ease, transform 1.6s var(--ease-cinematic);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .door-outer-halo {
+    animation: haloBreathe 4.2s ease-in-out infinite;
+  }
+}
+
+.door-stage.is-opening .door-outer-halo {
+  opacity: 1;
+  transform: scale(1.22);
+}
+
+/* Door Architectural Frame */
+.door-frame {
+  position: relative;
+  z-index: 2;
+  width: clamp(230px, 40vw, 330px);
+  height: clamp(310px, 48vh, 440px);
+  padding: 12px 12px 0;
+  border-radius: 165px 165px 6px 6px;
+  background: linear-gradient(160deg, #4b3820 0%, #241b12 45%, #171216 100%);
+  border: 2px solid rgba(229, 197, 133, 0.65);
+  box-shadow:
+    0 0 36px rgba(229, 197, 133, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 0 18px rgba(243, 222, 178, 0.22);
+  overflow: hidden;
+  display: flex;
+}
+
+/* Inner golden light emerging behind the doors */
+.door-inner-light {
+  position: absolute;
+  inset: 12px 12px 0;
+  border-radius: 155px 155px 2px 2px;
+  background:
+    radial-gradient(circle at 50% 52%, #fffdf6 0%, #ffe8b0 26%, #e5c585 55%, rgba(223, 164, 159, 0.5) 85%, #191326 100%);
+  opacity: 0.25;
+  transform: scale(0.92);
+  transition: opacity 1.4s var(--ease-cinematic), transform 1.8s var(--ease-cinematic);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.door-stage.is-opening .door-inner-light {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* 2D Golden Rays radiating from behind the opening doors */
+.door-light-rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 250, 232, 0.55) 0deg 8deg,
+    transparent 8deg 22deg
+  );
+  opacity: 0;
+  transform: scale(0.6) rotate(0deg);
+  transition: opacity 1.4s ease, transform 2.2s var(--ease-cinematic);
+}
+
+.door-stage.is-opening .door-light-rays {
+  opacity: 0.9;
+  transform: scale(1.25) rotate(18deg);
+}
+
+/* Full-screen golden bloom when doors open wide */
+.door-bloom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 249, 228, 0.92) 0%, rgba(243, 222, 178, 0.55) 35%, rgba(229, 197, 133, 0.14) 68%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 1.2s ease, transform 1.5s var(--ease-cinematic);
+}
+
+.door-stage.is-opening .door-bloom-overlay {
+  opacity: 0.85;
+  transform: scale(1.45);
+}
+
+/* Double Door Leaves Container */
+.door-leaves {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 155px 155px 0 0;
+  overflow: hidden;
+}
+
+/* Individual 2D Door Leaf */
+.door-leaf {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background:
+    linear-gradient(180deg, #1d2649 0%, #121833 48%, #0b1024 100%);
+  border-top: 1px solid rgba(243, 222, 178, 0.55);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+  transition: transform 1.85s var(--ease-door), filter 1.6s ease, opacity 1.5s ease;
+  will-change: transform;
+}
+
+.door-leaf--left {
+  transform-origin: left center;
+  border-right: 1px solid rgba(229, 197, 133, 0.5);
+  border-top-left-radius: 155px;
+}
+
+.door-leaf--right {
+  transform-origin: right center;
+  border-left: 1px solid rgba(229, 197, 133, 0.5);
+  border-top-right-radius: 155px;
+}
+
+/* Pure 2D outward door-opening foreshortening (no 3D perspective/rotateY) */
+.door-stage.is-opening .door-leaf--left {
+  transform: translateX(-8%) scaleX(0.14) skewY(12deg) scaleY(1.04);
+  filter: brightness(1.25);
+}
+
+.door-stage.is-opening .door-leaf--right {
+  transform: translateX(8%) scaleX(0.14) skewY(-12deg) scaleY(1.04);
+  filter: brightness(1.25);
+}
+
+/* Decorative Carved Door Panels */
+.door-panel {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  border: 1px solid rgba(229, 197, 133, 0.42);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.24));
+  box-shadow:
+    inset 0 0 12px rgba(229, 197, 133, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.door-panel--top {
+  top: 20%;
+  height: 33%;
+  border-radius: 60px 60px 4px 4px;
+}
+
+.door-leaf--left .door-panel--top {
+  border-top-left-radius: 90px;
+  border-top-right-radius: 6px;
+}
+
+.door-leaf--right .door-panel--top {
+  border-top-right-radius: 90px;
+  border-top-left-radius: 6px;
+}
+
+.door-panel--bottom {
+  top: 59%;
+  bottom: 10%;
+  border-radius: 4px;
+}
+
+/* Ornate Gold Handles */
+.door-handle {
+  position: absolute;
+  top: 53%;
+  width: 10px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-200), var(--gold-500), var(--gold-600));
+  box-shadow: 0 0 12px rgba(229, 197, 133, 0.65);
+}
+
+.door-leaf--left .door-handle {
+  right: 11px;
+}
+
+.door-leaf--right .door-handle {
+  left: 11px;
+}
+
+/* Vertical golden light pulsing through the center seam before opening */
+.door-seam-glow {
+  position: absolute;
+  top: 6%;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, var(--gold-200) 25%, #fff9e6 52%, var(--gold-400) 80%, transparent);
+  box-shadow: 0 0 16px 3px rgba(243, 222, 178, 0.75);
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .door-seam-glow {
+    animation: seamPulse 2.8s ease-in-out infinite;
+  }
+}
+
+.door-stage.is-opening .door-seam-glow {
+  opacity: 0;
+}
+
+/* Burst container for balloons emerging from the doorway */
+.door-burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Entrance Text & CTA Button */
+.door-copy {
+  transition: opacity 0.55s ease, transform 0.65s var(--ease-cinematic);
+}
+
+.door-stage.is-opening .door-copy {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.door-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 2.35rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--cream-100);
+  margin: 0 0 1.45rem;
+  text-shadow: 0 2px 24px rgba(229, 197, 133, 0.35);
+}
+
+.btn-surprise {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem 2.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 222, 178, 0.75);
+  background: linear-gradient(135deg, rgba(229, 197, 133, 0.22) 0%, rgba(204, 163, 90, 0.4) 50%, rgba(223, 164, 159, 0.26) 100%);
+  color: var(--cream-50);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 28px rgba(229, 197, 133, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.btn-surprise::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 252, 240, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-surprise {
+    animation: ctaFloat 3.2s ease-in-out infinite;
+  }
+  .btn-surprise::before {
+    animation: ctaShimmer 4.2s ease-in-out infinite;
+  }
+}
+
+.btn-surprise:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--gold-200);
+  box-shadow:
+    0 0 40px rgba(229, 197, 133, 0.55),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.btn-surprise:active {
+  transform: scale(0.98);
+}
+
+.door-hint {
+  margin-top: 0.95rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(253, 248, 240, 0.62);
+}
+
+@keyframes haloBreathe {
+  0%, 100% { opacity: 0.65; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes seamPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes ctaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes ctaShimmer {
+  0%, 55% { left: -120%; }
+  100% { left: 150%; }
+}
+
+@media (max-width: 480px) {
+  .door-portal-wrap {
+    padding: 8px;
+    margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+  }
+  .door-frame {
+    width: clamp(190px, 56vw, 240px);
+    height: clamp(248px, 41dvh, 320px);
+  }
+  .door-subtitle {
+    font-size: clamp(1.28rem, 5.2vw, 1.65rem);
+    margin-bottom: 1.1rem;
+  }
+  .btn-surprise {
+    padding: 0.85rem 1.45rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    max-width: 100%;
+  }
+  .door-hint {
+    font-size: 0.72rem;
+    margin-top: 0.7rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .door-frame {
+    width: 184px;
+    height: 238px;
+  }
+  .btn-surprise {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
+  }
+}

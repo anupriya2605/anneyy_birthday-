@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Design Tokens & Base Styles
+   Midnight Navy, Champagne Gold, Warm Cream, Blush Pink & Rose Gold
+   Pure 2D Architecture (No 3D transforms, No Three.js)
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --navy-950: #050814;
+  --navy-900: #0a1024;
+  --navy-850: #0e1630;
+  --navy-800: #131d3f;
+  --navy-700: #1c2954;
+
+  --gold-200: #fbf0d3;
+  --gold-300: #f3deb2;
+  --gold-400: #e5c585;
+  --gold-500: #cca35a;
+  --gold-600: #9f793a;
+
+  --cream-50: #fffcf7;
+  --cream-100: #fdf8f0;
+  --cream-200: #f2e7d7;
+
+  --blush-300: #f9d4dc;
+  --blush-400: #f4b8c4;
+  --rose-400: #dfa49f;
+  --rose-500: #c7837e;
+
+  /* Surfaces & Borders */
+  --glass-bg: rgba(13, 20, 46, 0.62);
+  --glass-border: rgba(229, 197, 133, 0.24);
+  --glass-border-strong: rgba(229, 197, 133, 0.5);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Easing & Timing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-door: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Layout */
+  --container-max: 1180px;
+  --section-pad-y: clamp(4.5rem, 9vw, 8rem);
+  --section-pad-x: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy-950);
+  color: var(--cream-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--navy-950);
+  color: var(--cream-100);
+  line-height: 1.7;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body.scroll-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Shared Section Container */
+.section-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  max-width: 100%;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 1rem;
+}
+
+.section-eyebrow::before,
+.section-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--cream-100);
+  margin: 0 0 1rem;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-400) 45%, var(--blush-300) 75%, var(--gold-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ambient Motion Paused State (Accessibility Control) */
+body.motion-paused .ambient-anim,
+body.motion-paused .balloon,
+body.motion-paused .star-twinkle,
+body.motion-paused .floating-heart-bg,
+body.motion-paused .candle-flame,
+body.motion-paused .door-seam-glow,
+body.motion-paused .heart-emblem {
+  animation-play-state: paused !important;
+}
